@@ -4,255 +4,286 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b1220">
-<title>專屬座駕 · 私人專屬服務</title>
+<meta name="theme-color" content="#ffffff">
+<title>專屬座駕</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-  :root{
-    --bg:#0b1220; --sheet:#111a2c; --card:#18243c; --line:#263453;
-    --text:#f2f6fc; --muted:#93a4c0; --accent:#0abab5; --accent2:#7fe3df;
-    --gold:#f5c451; --danger:#ff6b81;
-  }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Microsoft JhengHei",sans-serif}
-  .phone{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
-  /* 地圖區 */
-  .map{position:relative;height:34dvh;min-height:220px;overflow:hidden;background:#0e1830}
+  :root{--ink:#000;--grey:#6b6b6b;--faint:#9c9c9c;--line:#e8e8e8;--fill:#f6f6f6}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#e9e9e7;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .phone{max-width:480px;margin:0 auto;min-height:100dvh;background:#fff;display:flex;flex-direction:column;
+    box-shadow:0 0 40px rgba(0,0,0,.12)}
+  /* 地圖 */
+  .map{position:relative;height:40dvh;min-height:260px;overflow:hidden;background:#ececea;flex:none}
   .map svg{position:absolute;inset:0;width:100%;height:100%}
-  .brand{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:16px;right:16px;
-    display:flex;justify-content:space-between;align-items:flex-start}
-  .brand h1{margin:0;font-size:22px;letter-spacing:.5px}
-  .brand p{margin:2px 0 0;font-size:12px;color:var(--accent2)}
-  .vip{background:rgba(10,186,181,.16);border:1px solid var(--accent);color:var(--accent2);
-    font-size:11px;padding:4px 10px;border-radius:999px;white-space:nowrap}
-  .pin{position:absolute;transform:translate(-50%,-100%);text-align:center;transition:all .6s ease}
-  .pin .dot{width:34px;height:34px;margin:0 auto;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
-    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.45)}
-  .pin .dot span{transform:rotate(45deg);font-size:15px}
-  .pin small{display:block;margin-top:4px;font-size:11px;color:#dbe7f7;text-shadow:0 1px 4px #000}
-  .pin.from{left:32%;top:62%} .pin.from .dot{background:var(--accent)}
-  .pin.to{left:72%;top:34%} .pin.to .dot{background:var(--gold)}
-  .car-mark{position:absolute;left:32%;top:62%;transform:translate(-50%,-50%);font-size:26px;
-    transition:all 2.4s ease-in-out;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
-  .car-mark.drive{left:72%;top:34%}
+  .topbar{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:16px;right:16px;
+    display:flex;justify-content:space-between;align-items:center}
+  .wordmark{background:#000;color:#fff;font-weight:700;font-size:17px;letter-spacing:.5px;
+    padding:9px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  .me{width:42px;height:42px;border-radius:50%;background:#000;color:#fff;border:2px solid #fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;
+    box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  .pin{position:absolute;transform:translate(-50%,-50%);z-index:2}
+  .pin .core{width:14px;height:14px;background:#000;border:3px solid #fff;border-radius:50%;
+    box-shadow:0 1px 6px rgba(0,0,0,.35)}
+  .pin.dest .core{border-radius:3px}
+  .pin.from{left:30%;top:66%}.pin.dest{left:72%;top:32%}
+  .car-mark{position:absolute;left:30%;top:66%;transform:translate(-50%,-50%) rotate(38deg);z-index:3;
+    transition:left 2.6s ease-in-out,top 2.6s ease-in-out;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}
+  .car-mark.drive{left:72%;top:32%}
   /* 底版 */
-  .sheet{flex:1;background:var(--sheet);border-radius:24px 24px 0 0;margin-top:-22px;position:relative;
-    padding:20px 18px calc(env(safe-area-inset-bottom) + 22px);box-shadow:0 -12px 32px rgba(0,0,0,.45)}
-  .grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 16px}
-  h2{margin:0 0 4px;font-size:19px}
-  .sub{margin:0 0 16px;color:var(--muted);font-size:13px}
-  .route{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px}
-  .route .row{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .sheet{flex:1;background:#fff;border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:4;
+    padding:10px 20px calc(env(safe-area-inset-bottom) + 20px);box-shadow:0 -4px 24px rgba(0,0,0,.10)}
+  .grab{width:40px;height:4px;border-radius:99px;background:#d9d9d9;margin:2px auto 18px}
+  h1{font-size:25px;font-weight:700;letter-spacing:-.3px;margin:0 0 18px}
+  h2{font-size:21px;font-weight:700;letter-spacing:-.2px;margin:0 0 6px}
+  .sub{color:var(--grey);font-size:14.5px;margin:0 0 18px;line-height:1.55}
+  /* 路線輸入 */
+  .route{background:var(--fill);border-radius:12px;padding:4px 16px;position:relative}
+  .route::before{content:"";position:absolute;left:21.5px;top:38px;bottom:38px;width:1.5px;background:#c9c9c9}
+  .route .row{display:flex;align-items:center;gap:14px;height:52px;position:relative}
   .route .row + .row{border-top:1px solid var(--line)}
-  .bullet{width:11px;height:11px;border-radius:50%;flex:none}
-  .bullet.a{background:var(--accent)} .bullet.b{background:var(--gold);border-radius:3px}
-  .route input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:16px;min-width:0}
-  .route input::placeholder{color:#5f7194}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
-  .chip{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;
-    padding:6px 12px;font-size:13px;cursor:pointer}
-  .chip:active{border-color:var(--accent);color:var(--accent2)}
-  .label{font-size:13px;color:var(--muted);margin:18px 0 10px}
-  .classes{display:flex;flex-direction:column;gap:10px}
-  .cls{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);
-    border-radius:16px;padding:14px;cursor:pointer;text-align:left;color:var(--text);width:100%}
-  .cls .ic{font-size:28px}
-  .cls .info{flex:1;min-width:0}
-  .cls .name{font-weight:700;font-size:16px}
-  .cls .desc{color:var(--muted);font-size:12.5px;margin-top:2px}
-  .cls .price{text-align:right}
-  .cls .price b{font-size:16px}
-  .cls .price span{display:block;color:var(--accent2);font-size:11.5px;margin-top:2px}
-  .cls.sel{border-color:var(--accent);background:rgba(10,186,181,.09)}
-  .cta{width:100%;margin-top:20px;background:var(--accent);color:#04211f;border:none;border-radius:16px;
-    padding:17px;font-size:17px;font-weight:800;cursor:pointer}
-  .cta:active{transform:scale(.99)}
-  .fine{text-align:center;color:#5f7194;font-size:11.5px;margin:14px 0 0;line-height:1.6}
+  .dot{width:9px;height:9px;border-radius:50%;background:#000;flex:none;margin-left:1px}
+  .sq{width:9px;height:9px;background:#000;flex:none;margin-left:1px}
+  .route input{flex:1;border:none;outline:none;background:none;font-size:16.5px;color:var(--ink);min-width:0;padding:0}
+  .route input::placeholder{color:#8a8a8a}
+  /* 常用地點 */
+  .saved{margin-top:8px}
+  .saved button{display:flex;align-items:center;gap:14px;width:100%;background:none;border:none;
+    padding:13px 2px;cursor:pointer;text-align:left;border-bottom:1px solid var(--line)}
+  .saved .ic{width:38px;height:38px;border-radius:50%;background:var(--fill);flex:none;
+    display:flex;align-items:center;justify-content:center}
+  .saved .t{flex:1;min-width:0}
+  .saved .t b{display:block;font-size:16px;font-weight:600}
+  .saved .t span{display:block;color:var(--grey);font-size:13px;margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chev{color:var(--faint);font-size:18px}
+  /* 車款 */
+  .label{font-size:15px;font-weight:700;margin:24px 0 6px}
+  .ride{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:2px solid transparent;
+    border-radius:14px;padding:12px 10px;cursor:pointer;text-align:left;color:var(--ink)}
+  .ride img{width:78px;height:52px;object-fit:cover;border-radius:8px;flex:none;background:var(--fill)}
+  .ride .info{flex:1;min-width:0}
+  .ride .name{font-size:17px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .ride .name .pax{color:var(--grey);font-size:13px;font-weight:400;display:inline-flex;align-items:center;gap:3px}
+  .ride .desc{color:var(--grey);font-size:13.5px;margin-top:3px;line-height:1.45}
+  .ride .price{text-align:right;flex:none}
+  .ride .price b{font-size:16.5px;font-weight:600}
+  .ride .price s{display:block;color:var(--faint);font-size:13px;margin-top:2px}
+  .ride.sel{background:var(--fill);border-color:#000}
+  /* 付款列 */
+  .pay{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;cursor:pointer;
+    padding:16px 2px 4px;text-align:left;color:var(--ink)}
+  .pay .ic{width:34px;height:34px;border-radius:50%;background:#000;flex:none;
+    display:flex;align-items:center;justify-content:center}
+  .pay .t{flex:1}
+  .pay .t b{display:block;font-size:15.5px;font-weight:600}
+  .pay .t span{color:var(--grey);font-size:13px}
+  /* 按鈕 */
+  .cta{width:100%;background:#000;color:#fff;border:none;border-radius:10px;padding:17px;
+    font-size:17px;font-weight:600;cursor:pointer;margin-top:16px}
+  .cta:active{background:#262626}
+  .fine{text-align:center;color:var(--faint);font-size:12px;margin:14px 0 0;line-height:1.65}
   /* 配對中 */
-  .searching{text-align:center;padding:26px 0 10px}
-  .radar{width:110px;height:110px;margin:0 auto 20px;border-radius:50%;position:relative;
-    border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:40px}
-  .radar::before,.radar::after{content:"";position:absolute;inset:0;border-radius:50%;
-    border:1.5px solid var(--accent);animation:ping 1.6s ease-out infinite}
-  .radar::after{animation-delay:.8s}
-  @keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
-  .car-photo{width:100%;border-radius:18px;display:block;margin-bottom:14px;
-    border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover}
-  /* 司機卡 */
-  .driver{display:flex;gap:14px;align-items:center;background:var(--card);
-    border:1px solid var(--line);border-radius:18px;padding:16px}
-  .avatar{width:62px;height:62px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
-    font-size:27px;font-weight:800;color:#04211f;background:linear-gradient(135deg,var(--accent2),var(--accent))}
+  .progress{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin:22px 0 26px}
+  .progress i{display:block;height:100%;width:38%;background:#000;border-radius:99px;animation:slide 1.15s ease-in-out infinite alternate}
+  @keyframes slide{from{transform:translateX(-60%)}to{transform:translateX(230%)}}
+  /* 司機 */
+  .eta-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .eta{background:#000;color:#fff;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;white-space:nowrap}
+  .car-photo{width:100%;border-radius:14px;display:block;margin:16px 0 4px;aspect-ratio:16/10;object-fit:cover}
+  .driver{display:flex;align-items:center;gap:14px;padding:16px 0 4px}
+  .avatar{width:56px;height:56px;border-radius:50%;background:#000;color:#fff;flex:none;
+    display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700}
   .driver .who{flex:1;min-width:0}
   .driver .who b{font-size:18px}
-  .driver .who p{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
-  .plate{background:#f7f9fc;color:#101828;font-weight:800;letter-spacing:1.5px;
-    border-radius:8px;padding:7px 10px;font-size:16px;white-space:nowrap}
-  .eta{display:flex;justify-content:space-between;background:rgba(10,186,181,.09);
-    border:1px solid rgba(10,186,181,.4);border-radius:14px;padding:13px 16px;margin-top:14px;font-size:14px}
-  .eta b{color:var(--accent2)}
-  .actions{display:flex;gap:10px;margin-top:14px}
-  .actions button{flex:1;padding:14px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;
-    background:var(--card);border:1px solid var(--line);color:var(--text)}
-  .actions .wa{background:#22c15e;border-color:#22c15e;color:#fff;flex:1.6}
-  .ghostrow{display:flex;gap:10px;margin-top:10px}
-  .ghostrow button{flex:1;background:none;border:none;color:var(--muted);font-size:13.5px;padding:10px;cursor:pointer}
-  .ghostrow .cancel{color:var(--danger)}
+  .driver .who p{margin:2px 0 0;color:var(--grey);font-size:13.5px;line-height:1.5}
+  .plate{font-size:21px;font-weight:700;letter-spacing:1px;white-space:nowrap;text-align:right}
+  .plate span{display:block;font-size:12.5px;font-weight:400;color:var(--grey);letter-spacing:0;margin-top:2px}
+  .contact{display:flex;gap:10px;margin-top:16px}
+  .contact button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--fill);border:none;border-radius:999px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .ghostrow{display:flex;margin-top:8px}
+  .ghostrow button{flex:1;background:none;border:none;color:var(--grey);font-size:14px;padding:12px 4px;cursor:pointer}
+  .ghostrow .cancel{color:#c81e1e}
   /* 評分 */
-  .hearts{display:flex;justify-content:center;gap:8px;margin:18px 0 6px}
-  .hearts button{background:none;border:none;font-size:38px;cursor:pointer;opacity:.25;transition:.15s;padding:2px}
-  .hearts button.on{opacity:1;transform:scale(1.12)}
+  .stars{display:flex;justify-content:center;gap:6px;margin:20px 0 8px}
+  .stars button{background:none;border:none;font-size:40px;line-height:1;cursor:pointer;color:#ddd;padding:2px}
+  .stars button.on{color:#000}
+  .center{text-align:center}
   /* 記錄 */
-  .history{margin-top:22px}
-  .history h3{font-size:14px;color:var(--muted);margin:0 0 10px;font-weight:600}
-  .trip{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;
-    border-top:1px solid var(--line);font-size:13.5px}
-  .trip span{color:var(--muted);white-space:nowrap}
+  .history{margin-top:26px}
+  .history h3{font-size:15px;font-weight:700;margin:0 0 4px}
+  .trip{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+  .trip span{color:var(--grey);white-space:nowrap}
   .hidden{display:none!important}
   /* 彈窗 */
-  .mask{position:fixed;inset:0;background:rgba(4,8,16,.72);display:flex;align-items:center;
-    justify-content:center;padding:24px;z-index:9}
-  .modal{background:var(--sheet);border:1px solid var(--line);border-radius:20px;
-    padding:26px 22px;max-width:360px;width:100%;text-align:center}
-  .modal .big{font-size:44px}
-  .modal h3{margin:12px 0 8px;font-size:18px}
-  .modal p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 18px}
-  .modal button{width:100%;padding:14px;border:none;border-radius:14px;background:var(--accent);
-    color:#04211f;font-weight:800;font-size:15.5px;cursor:pointer}
-  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translateX(-50%);
-    background:#1d2b47;border:1px solid var(--line);color:var(--text);padding:11px 18px;border-radius:999px;
-    font-size:14px;z-index:10;box-shadow:0 10px 28px rgba(0,0,0,.5);white-space:nowrap}
+  .mask{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;
+    justify-content:center;z-index:9}
+  .modal{background:#fff;border-radius:18px 18px 0 0;padding:14px 22px calc(env(safe-area-inset-bottom) + 22px);
+    max-width:480px;width:100%}
+  .modal .grab{margin-bottom:14px}
+  .modal h3{margin:0 0 8px;font-size:19px}
+  .modal p{color:var(--grey);font-size:15px;line-height:1.65;margin:0 0 20px}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);transform:translateX(-50%);
+    background:#000;color:#fff;padding:12px 20px;border-radius:999px;font-size:14.5px;z-index:10;
+    box-shadow:0 8px 24px rgba(0,0,0,.3);white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="phone">
   <div class="map" aria-hidden="true">
-    <svg viewBox="0 0 480 320" preserveAspectRatio="none">
-      <rect width="480" height="320" fill="#0e1830"/>
-      <g stroke="#1b2a4a" stroke-width="14">
-        <path d="M-20 90 H500"/><path d="M-20 210 H500"/><path d="M90 -20 V340"/>
-        <path d="M240 -20 V340"/><path d="M390 -20 V340"/>
-        <path d="M-20 300 L500 40"/><path d="M-20 30 L500 290"/>
+    <svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice">
+      <rect width="480" height="340" fill="#ececea"/>
+      <path d="M0 268 Q140 238 260 272 T480 258 V340 H0 Z" fill="#c9dde8"/>
+      <rect x="330" y="18" width="118" height="86" rx="10" fill="#d9e7d2"/>
+      <rect x="18" y="150" width="86" height="64" rx="10" fill="#dfe9d8"/>
+      <g fill="#e1e1dd">
+        <rect x="126" y="22" width="62" height="44"/><rect x="206" y="30" width="48" height="66"/>
+        <rect x="36" y="36" width="58" height="52"/><rect x="130" y="150" width="70" height="48"/>
+        <rect x="300" y="140" width="56" height="70"/><rect x="392" y="150" width="62" height="44"/>
+        <rect x="222" y="196" width="52" height="40"/>
       </g>
-      <g stroke="#2a3f68" stroke-width="2" stroke-dasharray="10 12">
-        <path d="M-20 90 H500"/><path d="M-20 210 H500"/><path d="M240 -20 V340"/>
+      <g stroke="#ffffff" stroke-linecap="round">
+        <path d="M-10 118 H490" stroke-width="17"/><path d="M-10 228 H490" stroke-width="13"/>
+        <path d="M112 -10 V350" stroke-width="15"/><path d="M282 -10 V350" stroke-width="13"/>
+        <path d="M404 -10 V350" stroke-width="11"/>
+        <path d="M-10 320 L490 60" stroke-width="10"/><path d="M-10 20 L490 300" stroke-width="8"/>
       </g>
-      <path id="routeLine" d="M154 198 Q 250 150 346 109" fill="none"
-        stroke="#0abab5" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
-      <g fill="#16264a">
-        <rect x="110" y="110" width="46" height="34" rx="5"/><rect x="268" y="226" width="58" height="40" rx="5"/>
-        <rect x="404" y="120" width="44" height="52" rx="5"/><rect x="24" y="226" width="48" height="36" rx="5"/>
-        <rect x="268" y="24" width="52" height="38" rx="5"/>
+      <g stroke="#f3d27a" stroke-width="3" opacity=".65">
+        <path d="M-10 118 H490"/><path d="M112 -10 V350"/>
+      </g>
+      <path d="M144 224 L282 224 L282 118 L346 109" fill="none" stroke="#000" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g font-family="inherit" fill="#9a9a94" font-size="12">
+        <text x="150" y="110">專屬大道</text><text x="292" y="96" transform="rotate(90 292 96)">老婆大人街</text>
+        <text x="356" y="66">心心公園</text><text x="60" y="310">維多利亞港</text>
       </g>
     </svg>
-    <div class="brand">
-      <div><h1>專屬座駕</h1><p>私人專屬服務 · 只接一位乘客</p></div>
-      <div class="vip">老婆大人專線</div>
+    <div class="topbar"><div class="wordmark">專屬座駕</div><div class="me">J</div></div>
+    <div class="pin from"><div class="core"></div></div>
+    <div class="pin dest"><div class="core"></div></div>
+    <div class="car-mark" id="carMark">
+      <svg width="34" height="34" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="4.5" fill="#000"/>
+      <rect x="7.5" y="6" width="9" height="4.5" rx="1.6" fill="#fff" opacity=".9"/>
+      <rect x="7.5" y="14.5" width="9" height="3.6" rx="1.4" fill="#fff" opacity=".55"/></svg>
     </div>
-    <div class="pin from"><div class="dot"><span>●</span></div><small>上車點</small></div>
-    <div class="pin to"><div class="dot"><span>★</span></div><small>目的地</small></div>
-    <div class="car-mark" id="carMark">🚙</div>
   </div>
 
   <main class="sheet">
     <div class="grab"></div>
 
-    <!-- 第一步：叫車 -->
     <section id="stepForm">
-      <h2>老婆大人，今日去邊度？</h2>
-      <p class="sub">附近有 1 部專屬座駕候命，司機係你男朋友。</p>
+      <h1>去邊度，老婆大人？</h1>
       <div class="route">
-        <div class="row"><div class="bullet a"></div>
-          <input id="from" placeholder="上車點（例如：屋企樓下）" autocomplete="off"></div>
-        <div class="row"><div class="bullet b"></div>
-          <input id="to" placeholder="去邊度？" autocomplete="off"></div>
-      </div>
-      <div class="chips" id="chips">
-        <button class="chip" data-fill="from">屋企樓下</button>
-        <button class="chip" data-fill="from">公司樓下</button>
-        <button class="chip" data-fill="from">地鐵站出口</button>
-        <button class="chip" data-fill="to">返屋企</button>
-        <button class="chip" data-fill="to">去食好嘢</button>
-        <button class="chip" data-fill="to">神秘目的地</button>
+        <div class="row"><div class="dot"></div>
+          <input id="from" placeholder="上車點" autocomplete="off"></div>
+        <div class="row"><div class="sq"></div>
+          <input id="to" placeholder="目的地" autocomplete="off"></div>
       </div>
 
-      <p class="label">選擇叫車級別</p>
-      <div class="classes" id="classes">
-        <button class="cls sel" data-name="專屬座駕">
-          <span class="ic">🚙</span>
-          <span class="info"><span class="name">專屬座駕</span>
-            <span class="desc" style="display:block">Tesla Model Y · 司機 Jupiter 本人</span></span>
-          <span class="price"><b>HK$0.00</b><span>男朋友全包</span></span>
+      <div class="saved" id="saved">
+        <button data-fill="from" data-val="屋企樓下">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span>
+          <span class="t"><b>屋企</b><span>樓下等，司機唔敢遲到</span></span><span class="chev">›</span>
         </button>
-        <button class="cls" data-name="豪華專屬">
-          <span class="ic">✨</span>
-          <span class="info"><span class="name">豪華專屬</span>
-            <span class="desc" style="display:block">同車，加指定歌單＋零食任食</span></span>
-          <span class="price"><b>HK$0.00</b><span>男朋友全包</span></span>
+        <button data-fill="from" data-val="公司樓下">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+          <span class="t"><b>公司</b><span>收工即接，唔使迫地鐵</span></span><span class="chev">›</span>
         </button>
-        <button class="cls" data-name="嬲嬲豬專線">
-          <span class="ic">🐷</span>
-          <span class="info"><span class="name">嬲嬲豬專線</span>
-            <span class="desc" style="display:block">司機全程氹人，唔准駁嘴</span></span>
-          <span class="price"><b>HK$0.00</b><span>男朋友全包</span></span>
+        <button data-fill="to" data-val="神秘目的地">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="#000"><path d="M12 3.6l2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.4l-5.1 2.7L8 13.5 3.8 9.5l5.7-.7z"/></svg></span>
+          <span class="t"><b>神秘目的地</b><span>司機安排，老婆大人只管上車</span></span><span class="chev">›</span>
         </button>
       </div>
 
-      <button class="cta" id="bookBtn">確認叫車</button>
-      <p class="fine">車費找續：一個熱辣辣嘅擁抱<br>私人專屬服務，純屬娛樂，並非真實叫車平台</p>
+      <p class="label">選擇行程</p>
+      <div id="classes">
+        <button class="ride sel" data-name="專屬座駕">
+          <img src="car.jpg" alt="">
+          <span class="info">
+            <span class="name">專屬座駕 <span class="pax"><svg width="13" height="13" viewBox="0 0 24 24" fill="#6b6b6b"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg>4</span></span>
+            <span class="desc" style="display:block">3 分鐘到 · Tesla Model Y<br>人魚漢頓限定塗裝</span>
+          </span>
+          <span class="price"><b>HK$0.00</b><s>HK$68.00</s></span>
+        </button>
+        <button class="ride" data-name="豪華專屬">
+          <img src="car.jpg" alt="" style="object-position:70% 50%">
+          <span class="info">
+            <span class="name">豪華專屬 <span class="pax"><svg width="13" height="13" viewBox="0 0 24 24" fill="#6b6b6b"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg>4</span></span>
+            <span class="desc" style="display:block">3 分鐘到 · 同車<br>指定歌單＋零食任食</span>
+          </span>
+          <span class="price"><b>HK$0.00</b><s>HK$128.00</s></span>
+        </button>
+        <button class="ride" data-name="嬲嬲豬專線">
+          <img src="car.jpg" alt="" style="object-position:30% 60%">
+          <span class="info">
+            <span class="name">嬲嬲豬專線 <span class="pax"><svg width="13" height="13" viewBox="0 0 24 24" fill="#6b6b6b"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg>1</span></span>
+            <span class="desc" style="display:block">即刻到 · 司機全程氹人<br>唔准駁嘴，包氹返笑</span>
+          </span>
+          <span class="price"><b>HK$0.00</b><s>無價</s></span>
+        </button>
+      </div>
+
+      <button class="pay" id="payRow">
+        <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg></span>
+        <span class="t"><b>男朋友全包</b><span>找續：一個擁抱</span></span>
+        <span class="chev">›</span>
+      </button>
+
+      <button class="cta" id="bookBtn">確認專屬座駕</button>
+      <p class="fine">私人專屬服務，只接一位乘客<br>純屬娛樂，並非真實叫車平台</p>
 
       <div class="history hidden" id="historyBox">
-        <h3>行程記錄（只存喺你部手機）</h3>
+        <h3>過往行程</h3>
         <div id="historyList"></div>
       </div>
     </section>
 
-    <!-- 第二步：配對中 -->
     <section id="stepSearching" class="hidden">
-      <div class="searching">
-        <div class="radar">🚙</div>
-        <h2>正在為你配對司機…</h2>
-        <p class="sub" id="searchText">全港只得一位合資格司機，正在確認佢有冇偷懶。</p>
-      </div>
+      <h2>正在為你尋找司機</h2>
+      <p class="sub" id="searchText">全港只得一位合資格司機，正在確認佢有冇偷懶。</p>
+      <div class="progress"><i></i></div>
+      <p class="fine">專屬座駕 · HK$0.00 · 男朋友全包</p>
     </section>
 
-    <!-- 第三步：司機已接單 -->
     <section id="stepDriver" class="hidden">
-      <h2>司機已接單 🎉</h2>
-      <p class="sub" id="tripSummary"></p>
+      <div class="eta-row">
+        <h2 style="margin:0">司機正在前往上車點</h2>
+        <div class="eta">3 分鐘</div>
+      </div>
+      <p class="sub" id="tripSummary" style="margin-top:6px"></p>
       <img class="car-photo" src="car.jpg" alt="專屬座駕 Tesla Model Y">
       <div class="driver">
         <div class="avatar">J</div>
         <div class="who">
-          <b>Jupiter</b> <span style="color:var(--gold)">★ 5.0</span>
-          <p>Tesla Model Y<br>電話 9751 8221 · 終身專屬司機</p>
+          <b>Jupiter</b> <span style="color:#6b6b6b;font-size:14px">★ 5.0</span>
+          <p>Tesla Model Y · 終身專屬司機<br>9751 8221</p>
         </div>
-        <div class="plate">YJ8017</div>
+        <div class="plate">YJ8017<span>認住車牌上車</span></div>
       </div>
-      <div class="eta"><span>預計到達</span><b>撳下面通知司機，即刻出發</b></div>
-      <div class="actions">
-        <button class="wa" id="waBtn">💬 WhatsApp 通知司機</button>
-        <button id="callBtn">📞 打俾司機</button>
+      <div class="contact">
+        <button id="callBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>打俾司機</button>
+        <button id="msgBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>傳訊息</button>
       </div>
+      <button class="cta" id="waBtn">傳送訂單俾司機</button>
       <div class="ghostrow">
         <button class="cancel" id="cancelBtn">取消行程</button>
         <button id="complainBtn">投訴司機</button>
         <button id="doneBtn">完成行程</button>
       </div>
-      <p class="fine">撳 WhatsApp 會開好訂單訊息，你撳寄出，司機就收到。</p>
     </section>
 
-    <!-- 第四步：評分 -->
     <section id="stepRate" class="hidden">
-      <div style="text-align:center;padding-top:8px">
-        <h2>行程完成，辛苦晒老婆大人</h2>
+      <div class="center" style="padding-top:6px">
+        <h2>你已到達目的地</h2>
         <p class="sub">俾個評分司機啦，佢好在意㗎。</p>
-        <div class="hearts" id="hearts">
-          <button>❤️</button><button>❤️</button><button>❤️</button><button>❤️</button><button>❤️</button>
+        <div class="stars" id="stars">
+          <button>★</button><button>★</button><button>★</button><button>★</button><button>★</button>
         </div>
-        <p class="sub" id="rateText">撳心心評分</p>
+        <p class="sub" id="rateText">撳星星評分</p>
         <button class="cta" id="againBtn">再叫一次車</button>
       </div>
     </section>
@@ -261,10 +292,10 @@
 
 <div class="mask hidden" id="mask">
   <div class="modal">
-    <div class="big" id="modalIcon">🐷</div>
+    <div class="grab"></div>
     <h3 id="modalTitle"></h3>
     <p id="modalText"></p>
-    <button id="modalOk">好啦好啦</button>
+    <button class="cta" id="modalOk" style="margin-top:0">好啦好啦</button>
   </div>
 </div>
 
@@ -278,32 +309,36 @@ function toast(msg){
   const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
   document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
 }
-function modal(icon, title, text){
-  $("modalIcon").textContent = icon; $("modalTitle").textContent = title;
-  $("modalText").textContent = text; $("mask").classList.remove("hidden");
+function modal(title, text){
+  $("modalTitle").textContent = title; $("modalText").textContent = text;
+  $("mask").classList.remove("hidden");
 }
 $("modalOk").onclick = () => $("mask").classList.add("hidden");
 $("mask").onclick = e => { if (e.target === $("mask")) $("mask").classList.add("hidden"); };
 
-$("chips").addEventListener("click", e => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  $(b.dataset.fill).value = b.textContent.trim();
+$("saved").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $(b.dataset.fill).value = b.dataset.val;
+  toast("已填好，撳確認就叫到車");
 });
 $("classes").addEventListener("click", e => {
-  const b = e.target.closest(".cls"); if (!b) return;
-  document.querySelectorAll(".cls").forEach(c => c.classList.remove("sel"));
+  const b = e.target.closest(".ride"); if (!b) return;
+  document.querySelectorAll(".ride").forEach(c => c.classList.remove("sel"));
   b.classList.add("sel"); cls = b.dataset.name;
+  $("bookBtn").textContent = "確認" + cls;
 });
+$("payRow").onclick = () =>
+  modal("付款方式", "男朋友全包，終身有效，唔使綁卡。唯一找續要求：落車前俾司機一個擁抱。");
 
 $("bookBtn").onclick = () => {
   const from = $("from").value.trim(), to = $("to").value.trim();
-  if (!from || !to){ toast("填埋上車點同目的地先啦，老婆大人"); return; }
+  if (!from || !to){ toast("填埋上車點同目的地先啦"); return; }
   trip = { from, to, cls, at: new Date() };
   show("stepSearching");
   $("carMark").classList.remove("drive");
   const lines = ["全港只得一位合資格司機，正在確認佢有冇偷懶。",
-                 "司機收到訂單，正在梳頭扮靚…",
-                 "司機話：老婆大人叫到，即刻嚟！"];
+                 "司機收到訂單，正在梳頭扮靚。",
+                 "司機話：老婆大人叫到，即刻嚟。"];
   let i = 0;
   const timer = setInterval(() => { i = Math.min(i + 1, lines.length - 1); $("searchText").textContent = lines[i]; }, 900);
   setTimeout(() => {
@@ -314,25 +349,30 @@ $("bookBtn").onclick = () => {
   }, 2700);
 };
 
-$("waBtn").onclick = () => {
-  if (!trip) return;
-  const msg = "🚙 專屬座駕訂單\n乘客：老婆大人\n級別：" + trip.cls +
+function orderMsg(){
+  return "專屬座駕訂單\n乘客：老婆大人\n級別：" + trip.cls +
     "\n上車點：" + trip.from + "\n目的地：" + trip.to +
-    "\n車費：HK$0.00（男朋友全包）\n司機快啲嚟接我啦 ❤️";
-  saveTrip();
-  window.open("https://wa.me/85297518221?text=" + encodeURIComponent(msg), "_blank");
+    "\n車費：HK$0.00（男朋友全包）\n司機快啲嚟接我啦";
+}
+$("waBtn").onclick = () => {
+  if (!trip) return; saveTrip();
+  window.open("https://wa.me/85297518221?text=" + encodeURIComponent(orderMsg()), "_blank");
+};
+$("msgBtn").onclick = () => {
+  if (!trip) return; saveTrip();
+  window.open("https://wa.me/85297518221?text=" + encodeURIComponent("司機，我喺" + trip.from + "等緊你"), "_blank");
 };
 $("callBtn").onclick = () => { window.location.href = "tel:+85297518221"; };
 $("cancelBtn").onclick = () =>
-  modal("🚫", "拒絕取消", "系統偵測到乘客係老婆大人，本訂單一經確認，司機已經喺樓下等緊，取消功能暫時失靈。");
+  modal("拒絕取消", "系統偵測到乘客係老婆大人，本訂單一經確認，司機已經喺樓下等緊，取消功能暫時失靈。");
 $("complainBtn").onclick = () =>
-  modal("🥺", "投訴已收到", "司機表示：對唔住老婆大人，今晚請食好嘢賠罪。投訴部門（都係司機本人）已經嚴肅處理緊。");
+  modal("投訴已收到", "司機表示：對唔住老婆大人，今晚請食好嘢賠罪。投訴部門（都係司機本人）已經嚴肅處理緊。");
 $("doneBtn").onclick = () => { saveTrip(); show("stepRate"); };
 $("againBtn").onclick = () => { $("carMark").classList.remove("drive"); renderHistory(); show("stepForm"); };
 
-const rateWords = ["", "司機心碎咗 💔", "司機要反省", "合格啦", "司機好開心", "滿分！司機今晚瞓唔着"];
-$("hearts").addEventListener("click", e => {
-  const btns = [...$("hearts").children], idx = btns.indexOf(e.target);
+const rateWords = ["", "司機心碎咗", "司機要反省", "合格啦", "司機好開心", "滿分，司機今晚瞓唔着"];
+$("stars").addEventListener("click", e => {
+  const btns = [...$("stars").children], idx = btns.indexOf(e.target);
   if (idx < 0) return;
   btns.forEach((b, i) => b.classList.toggle("on", i <= idx));
   $("rateText").textContent = rateWords[idx + 1];
@@ -349,8 +389,8 @@ function renderHistory(){
   const list = JSON.parse(localStorage.getItem("secretRideTrips") || "[]");
   $("historyBox").classList.toggle("hidden", !list.length);
   $("historyList").innerHTML = list.map(t =>
-    '<div class="trip"><div>' + t.cls + " · " + escapeHtml(t.from) + " → " + escapeHtml(t.to) +
-    '</div><span>' + t.date + " · HK$0</span></div>").join("");
+    '<div class="trip"><div>' + escapeHtml(t.cls) + " · " + escapeHtml(t.from) + " → " + escapeHtml(t.to) +
+    '</div><span>' + t.date + " · HK$0.00</span></div>").join("");
 }
 function escapeHtml(s){ const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
 renderHistory();
